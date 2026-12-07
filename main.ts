@@ -29,7 +29,10 @@ const entry =
 // Short, honest, one breath, 131 characters.
 
 // Validate the candidate line against the gate in RULES.txt: UTF-8 text
-// of 1 to 280 characters, not only whitespace, a single line.
+// of 1 to 280 characters, not only whitespace, a single line. On top of
+// the gate, the line must carry both halves of the brief — the cat's name
+// and the reason behind it — so a bare name with no reason fails here
+// instead of reaching the judge as an entry with nothing to judge.
 function validateEntry(text: string): number {
   const chars = [...text].length;
   if (chars < 1 || chars > 280) {
@@ -46,6 +49,12 @@ function validateEntry(text: string): number {
   }
   if (text.includes("  ")) {
     throw new Error("entry must have no double spaces");
+  }
+  const words = text.split(" ").length;
+  if (words < 4) {
+    throw new Error(
+      `entry must name the cat and give the reason, got only ${words} words`,
+    );
   }
   return chars;
 }
